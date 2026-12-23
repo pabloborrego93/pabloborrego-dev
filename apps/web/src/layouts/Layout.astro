@@ -1,5 +1,7 @@
 ---
+import { Icon } from "@pabloborrego/ui";
 import "@pabloborrego/ui/styles.css";
+import "../styles/site.css";
 
 interface Props {
   title: string;
@@ -8,6 +10,10 @@ interface Props {
 
 const { title, description } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
+const nav = [
+  { href: "/", text: "Tools" },
+  { href: "/styleguide/", text: "Style guide" },
+];
 ---
 
 <!doctype html>
@@ -15,6 +21,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script is:inline src="/theme.js"></script>
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
@@ -24,37 +31,39 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <meta property="og:type" content="website" />
     <meta property="og:url" content={canonical} />
   </head>
-  <body>
-    <header>
-      <a href="/">pabloborrego.dev</a>
-    </header>
-    <main>
-      <slot />
-    </main>
-    <footer>
-      <a href="https://github.com/pabloborrego93/pabloborrego-dev">
-        Source code
+  <body class="pb-app s-screen">
+    <header class="s-head">
+      <a class="s-logo" href="/" aria-label="pabloborrego.dev, home">
+        pb<span>_</span>
       </a>
-    </footer>
+      <nav class="s-nav" aria-label="Main">
+        {nav.map(({ href, text }) => (
+          <a
+            href={href}
+            aria-current={Astro.url.pathname === href ? "page" : undefined}
+          >
+            {text}
+          </a>
+        ))}
+        <a href="https://github.com/pabloborrego93/pabloborrego-dev">Source</a>
+      </nav>
+      <button type="button" class="pb-btn pb-btn--ghost s-theme" id="theme">
+        <Icon name="theme" />
+        <span class="s-to-light">Light theme</span>
+        <span class="s-to-dark">Dark theme</span>
+      </button>
+    </header>
+    <slot />
+    <script>
+      document.getElementById("theme")!.addEventListener("click", () => {
+        const { dataset } = document.documentElement;
+        dataset.theme = dataset.theme === "light" ? "dark" : "light";
+        try {
+          localStorage.setItem("theme", dataset.theme);
+        } catch {
+          // Storage is blocked: the choice lasts until the page is closed.
+        }
+      });
+    </script>
   </body>
 </html>
-
-<style>
-  header,
-  main,
-  footer {
-    max-width: var(--content-width);
-    margin-inline: auto;
-    padding: var(--space-4);
-  }
-
-  header a {
-    color: inherit;
-    font-family: var(--font-mono);
-    text-decoration: none;
-  }
-
-  main {
-    padding-block: var(--space-16);
-  }
-</style>

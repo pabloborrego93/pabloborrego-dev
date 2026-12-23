@@ -1,0 +1,219 @@
+/* Layout of the site. The components are in packages/ui. */
+body {
+  margin: 0;
+}
+.s-screen {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+/* Not a child selector: Astro wraps an interactive main in its own element. */
+.s-screen main {
+  flex: 1 1 auto;
+}
+
+/* Header */
+.s-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 var(--space-2);
+  min-height: var(--size-header);
+  padding: 0 var(--space-4);
+  border-bottom: 1px solid var(--border);
+  background: var(--surface-raised);
+}
+.s-logo {
+  margin-right: var(--space-2);
+  padding: var(--space-1) 0;
+  font-family: var(--font-mono);
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 500;
+  text-decoration: none;
+}
+.pb-app .s-logo,
+.pb-app .s-logo:hover {
+  color: var(--ink);
+}
+.s-logo span {
+  color: var(--accent);
+}
+.s-nav {
+  display: flex;
+  flex: 1 1 auto;
+  gap: var(--space-1);
+}
+.s-nav a {
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+}
+.pb-app .s-nav a {
+  color: var(--ink-muted);
+}
+.pb-app .s-nav a:hover {
+  color: var(--ink);
+  background: var(--surface);
+}
+.pb-app .s-nav a[aria-current] {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+/* Theme switch: it needs JavaScript, and its text comes from the current theme */
+html:not([data-theme]) .s-theme,
+[data-theme="dark"] .s-to-dark,
+[data-theme="light"] .s-to-light {
+  display: none;
+}
+
+/* Title bar of a page */
+.s-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-4);
+  min-height: 48px;
+  padding: var(--space-2) var(--space-4);
+}
+.s-bar__title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 var(--space-3);
+  flex: 1 1 320px;
+  min-width: 0;
+}
+
+/* Home */
+.s-home {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr));
+  gap: var(--space-3);
+  align-items: start;
+  align-content: start;
+  padding: var(--space-1) var(--space-4) var(--space-6);
+}
+.s-filter {
+  position: relative;
+  display: block;
+  width: 320px;
+  max-width: 100%;
+}
+.s-filter .pb-kbd {
+  position: absolute;
+  right: 6px;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+.s-filter .pb-input {
+  padding-right: var(--space-8);
+}
+.s-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.s-list li + li {
+  border-top: 1px solid var(--border);
+}
+.s-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  width: 100%;
+  min-height: 52px;
+  margin: 0;
+  padding: 6px var(--space-3);
+  border: 0;
+  background: none;
+  font: inherit;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+.pb-app .s-row,
+.pb-app .s-row:hover {
+  color: var(--ink);
+}
+.s-row.is-current {
+  background: var(--surface-raised);
+}
+.pb-app .s-row:focus-visible {
+  outline-offset: -2px;
+  border-radius: 8px;
+}
+.s-row strong {
+  display: block;
+  font-weight: 600;
+}
+.s-row .pb-muted {
+  display: block;
+}
+.s-path {
+  font-family: var(--font-mono);
+  color: var(--ink-muted);
+}
+.s-row.is-current .s-path {
+  color: var(--accent);
+}
+.s-soon {
+  padding: 0 6px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+}
+.s-empty {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+  padding: var(--space-4) var(--space-3);
+}
+.s-part {
+  padding: 10px 0 2px;
+}
+.s-part + .s-part {
+  border-top: 1px solid var(--border);
+}
+.s-part > .pb-label {
+  display: block;
+  padding: 0 var(--space-3);
+}
+.s-part .pb-code {
+  flex: none;
+}
+
+@media (max-width: 700px) {
+  .s-row .s-path {
+    display: none;
+  }
+  .s-filter {
+    width: 100%;
+  }
+}
+
+/* Phones: the text of the theme switch is only for screen readers */
+@media (max-width: 480px) {
+  .s-theme {
+    width: 44px;
+    padding: 0;
+  }
+  .s-theme span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+
+/* Shortcuts are useless without a keyboard */
+@media (hover: none) and (pointer: coarse) {
+  .pb-status,
+  .pb-btn .pb-kbd,
+  .s-filter .pb-kbd {
+    display: none;
+  }
+}
