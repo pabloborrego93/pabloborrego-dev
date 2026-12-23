@@ -25,12 +25,25 @@ Each tool lives in `apps/web/src/tools/<tool-name>/`:
 
 Its page is `apps/web/src/pages/<tool-name>.astro` and its spec is `openspec/specs/<tool-name>/spec.md`.
 
+The home page lists the tools in `apps/web/src/tools/directory.ts`. Set `available: true` in the same change that adds the page: a test checks that both match.
+
+## Design
+
+`/styleguide/` shows every token and component. Look there before creating something new.
+
+- Build tools with the components and `pb-*` classes of `packages/ui`. If something is missing, add it there and to the style guide.
+- Use the tokens in `packages/ui/src/tokens.css`, never raw colors or sizes. Text needs a contrast of 4.5:1 in both themes, and `tokens.test.ts` checks it.
+- No `style` attributes in the HTML: the Content-Security-Policy blocks them.
+- One primary button per page. Buttons in panel heads are ghost buttons.
+- Color never carries meaning alone: add a sign or a text.
+- Everything works with the keyboard. Tab always leaves the code editor.
+- Texts are short and in sentence case. Name actions with a verb ("Compare", "Copy"). An error says where it is and what is wrong ("Line 2, column 17: missing comma"), with no apologies.
+
 ## Rules
 
 - User input never leaves the browser. Do not weaken the Content-Security-Policy in `apps/web/astro.config.mjs`.
 - Do not store, log or put in the URL anything the user types.
 - Prefer browser APIs over new dependencies.
-- Use the tokens in `packages/ui/src/styles.css`, never raw colors or sizes. Move a component to `packages/ui` when a second tool needs it.
 - Code, interface and documentation are in English.
 - This repository is public: no secrets, emails or AWS account IDs.
 - Pin GitHub Actions to a commit SHA.
