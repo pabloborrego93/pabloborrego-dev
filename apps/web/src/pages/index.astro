@@ -1,15 +1,11 @@
 ---
+import { ToolDirectory } from "../components/ToolDirectory";
 import Layout from "../layouts/Layout.astro";
 ---
 
 <Layout
   title="Developer tools | pabloborrego.dev"
-  description="Small, fast tools for developers that run entirely in your browser."
+  description="Small, fast tools for developers that run entirely in your browser: JSON, Base64, JWT, certificates and dates."
 >
-  <h1>Developer tools</h1>
-  <p>
-    Small, fast tools that run entirely in your browser. What you paste never
-    leaves your computer.
-  </p>
-  <p>The first one, a Base64 encoder and decoder, is on its way.</p>
+  <ToolDirectory client:load />
 </Layout>

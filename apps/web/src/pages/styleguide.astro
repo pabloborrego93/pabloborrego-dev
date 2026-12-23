@@ -1,0 +1,575 @@
+---
+import {
+  Button,
+  Checkbox,
+  Icon,
+  TextField,
+  contrast,
+  parseColors,
+} from "@pabloborrego/ui";
+import tokensCss from "@pabloborrego/ui/tokens.css?raw";
+import { CopyDemo, EditorDemo, TabsDemo } from "../components/StyleguideDemos";
+import Layout from "../layouts/Layout.astro";
+
+const sections = {
+  colors: "Colors",
+  type: "Type",
+  spacing: "Spacing",
+  buttons: "Buttons",
+  copy: "Copy button",
+  tabs: "Tabs",
+  fields: "Fields",
+  editor: "Code editor",
+};
+
+// What each color is for, and the background its contrast is measured against.
+const uses: Record<string, [use: string, against?: string]> = {
+  bg: ["Page background"],
+  surface: ["Panels, editors and fields"],
+  "surface-raised": ["Panel heads, bars and the current row"],
+  border: ["Separators and panel borders"],
+  "border-strong": ["Borders of buttons and fields", "surface"],
+  ink: ["Main text", "surface"],
+  "ink-muted": ["Secondary text and line numbers", "surface"],
+  accent: ["Main action, focus and JSON numbers", "surface"],
+  "accent-ink": ["Text on accent", "accent"],
+  success: ["Valid, added lines and strings", "surface"],
+  danger: ["Errors and removed lines", "surface"],
+  info: ["JSON keys", "surface"],
+  "diff-add-bg": ["Added line", "ink"],
+  "diff-del-bg": ["Removed line, or line with an error", "ink"],
+  "diff-add-mark": ["The part that changes, added", "ink"],
+  "diff-del-mark": ["The part that changes, removed", "ink"],
+  selection: ["Selected text", "ink"],
+};
+const tokens = parseColors(tokensCss);
+const colors = tokens.map((token) => {
+  const [use, against] = uses[token.name]!;
+  const other = tokens.find((t) => t.name === against);
+  const ratio =
+    other &&
+    `${contrast(token.dark, other.dark).toFixed(1)} / ${contrast(token.light, other.light).toFixed(1)} with ${against}`;
+  return { ...token, use, ratio };
+});
+
+const type = [
+  ["title", "Compare JSON", "16 / 24 / 600"],
+  ["ui", "Ignore key order", "13 / 20 / 400"],
+  ["ui-strong", "Decode JWT", "13 / 20 / 600"],
+  ["code-dense", '"port": 8443, 0O 1lI {}[]', "13 / 20 / 400, Mono"],
+  ["label", "Input · PEM", "12 / 16 / 500, Mono, +0.06em"],
+  ["display", "Pablo Borrego", "48 / 52 / 600"],
+  ["h1", "Experience", "32 / 40 / 600"],
+  ["h2", "Projects", "22 / 30 / 600"],
+  ["body", "Paste two documents to see the differences.", "16 / 26 / 400"],
+  ["small", "Nothing leaves your computer.", "14 / 20 / 400"],
+  ["code", "CN=pabloborrego.dev", "14 / 22 / 400, Mono"],
+];
+const spaces = [1, 2, 3, 4, 6, 8, 12];
+const sizes = [
+  ["size-control-sm 24", "Button in a panel head"],
+  ["size-control 28", "Button and field"],
+  ["size-bar 32", "Panel head and tab"],
+  ["size-header 40", "Site header"],
+  ["radius-sm 4", "Small button and key"],
+  ["radius-md 6", "Button and field"],
+  ["radius-lg 10", "Panel"],
+];
+const buttons = [
+  { name: "primary", text: "Compare", variant: "primary", small: false },
+  { name: "secondary", text: "Swap", variant: "secondary", small: false },
+  { name: "ghost", text: "Format", variant: "ghost", small: true },
+] as const;
+---
+
+<Layout
+  title="Style guide | pabloborrego.dev"
+  description="Colors, type, spacing and components used by the tools of pabloborrego.dev."
+>
+  <div class="s-bar">
+    <div class="s-bar__title">
+      <h1 class="pb-title">Style guide</h1>
+      <span class="pb-muted">Colors, sizes and components of the tools</span>
+    </div>
+  </div>
+  <nav class="g-toc" aria-label="Sections">
+    {Object.entries(sections).map(([id, title]) => (
+      <a href={`#${id}`}>{title}</a>
+    ))}
+  </nav>
+  <main>
+    <section class="g-sec" id="colors" aria-labelledby="h-colors">
+      <div class="g-side">
+        <h2 class="pb-title" id="h-colors">
+          {sections.colors}
+        </h2>
+        <p>
+          Amber marks what can be used. Green, red and blue communicate state or
+          syntax, and never on their own: a diff has signs and an error has
+          text.
+        </p>
+        <p>Contrast is given for the dark and the light theme.</p>
+      </div>
+      <div
+        class="g-main g-wrap"
+        tabindex="0"
+        role="group"
+        aria-labelledby="h-colors"
+      >
+        <table class="g-t">
+          <thead>
+            <tr>
+              <th scope="col">Token</th>
+              <th scope="col">Dark</th>
+              <th scope="col">Light</th>
+              <th scope="col">Contrast</th>
+              <th scope="col">Use</th>
+            </tr>
+          </thead>
+          <tbody>
+            {colors.map((c) => (
+              <tr>
+                <th scope="row">{c.name}</th>
+                {[c.dark, c.light].map((hex) => (
+                  <td>
+                    <span class="g-hex">
+                      <svg class="g-sw" aria-hidden="true">
+                        <rect width="100%" height="100%" fill={hex} />
+                      </svg>
+                      {hex}
+                    </span>
+                  </td>
+                ))}
+                <td>{c.ratio}</td>
+                <td>{c.use}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="g-sec" id="type" aria-labelledby="h-type">
+      <div class="g-side">
+        <h2 class="pb-title" id="h-type">
+          {sections.type}
+        </h2>
+        <p>
+          IBM Plex Sans for the interface. IBM Plex Mono for everything that is
+          pasted or copied.
+        </p>
+        <p>
+          Tools only use title, ui, ui-strong, code-dense and label. The rest is
+          for long texts.
+        </p>
+      </div>
+      <div
+        class="g-main g-wrap"
+        tabindex="0"
+        role="group"
+        aria-labelledby="h-type"
+      >
+        <table class="g-t">
+          <thead>
+            <tr>
+              <th scope="col">Style</th>
+              <th scope="col">Sample</th>
+              <th scope="col">Size / line / weight</th>
+            </tr>
+          </thead>
+          <tbody>
+            {type.map(([name, sample, spec]) => (
+              <tr>
+                <th scope="row">{name}</th>
+                <td>
+                  <span class={`g-type-${name}`}>{sample}</span>
+                </td>
+                <td>{spec}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="g-sec" id="spacing" aria-labelledby="h-spacing">
+      <div class="g-side">
+        <h2 class="pb-title" id="h-spacing">
+          {sections.spacing}
+        </h2>
+        <p>A 4px grid. In a tool: 12px between panels and 16px at the sides.</p>
+        <p>On touch screens every control grows to 44px.</p>
+      </div>
+      <div class="g-main">
+        <div class="g-grid">
+          <table class="g-t">
+            <thead>
+              <tr>
+                <th scope="col">Space</th>
+                <th scope="col">Size</th>
+              </tr>
+            </thead>
+            <tbody>
+              {spaces.map((n) => (
+                <tr>
+                  <th scope="row">space-{n}</th>
+                  <td>
+                    <span class="g-hex">
+                      <svg
+                        class="g-bar"
+                        width={n * 4}
+                        height="12"
+                        aria-hidden="true"
+                      >
+                        <rect width="100%" height="100%" />
+                      </svg>
+                      {n * 4}px
+                    </span>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <table class="g-t">
+            <thead>
+              <tr>
+                <th scope="col">Height and radius</th>
+                <th scope="col">Use</th>
+              </tr>
+            </thead>
+            <tbody>
+              {sizes.map(([name, use]) => (
+                <tr>
+                  <th scope="row">{name}</th>
+                  <td>{use}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="g-sec" id="buttons" aria-labelledby="h-buttons">
+      <div class="g-side">
+        <h2 class="pb-title" id="h-buttons">
+          {sections.buttons}
+        </h2>
+        <p>
+          One primary button per page, with its shortcut visible. Ghost buttons
+          go in panel heads.
+        </p>
+      </div>
+      <div
+        class="g-main g-wrap"
+        tabindex="0"
+        role="group"
+        aria-labelledby="h-buttons"
+      >
+        <table class="g-t">
+          <thead>
+            <tr>
+              <th scope="col">Kind</th>
+              <th scope="col">Normal</th>
+              <th scope="col">Hover</th>
+              <th scope="col">Focus</th>
+              <th scope="col">Disabled</th>
+            </tr>
+          </thead>
+          <tbody>
+            {buttons.map(({ name, text, variant, small }) => (
+              <tr>
+                <th scope="row">{name}</th>
+                <td>
+                  <Button
+                    variant={variant}
+                    small={small}
+                    shortcut={variant === "primary" ? "Ctrl Enter" : undefined}
+                  >
+                    {text}
+                  </Button>
+                </td>
+                <td>
+                  <Button variant={variant} small={small} className="is-hover">
+                    {text}
+                  </Button>
+                </td>
+                <td>
+                  <Button variant={variant} small={small} className="is-focus">
+                    {text}
+                  </Button>
+                </td>
+                <td>
+                  <Button variant={variant} small={small} disabled>
+                    {text}
+                  </Button>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="g-sec" id="copy" aria-labelledby="h-copy">
+      <div class="g-side">
+        <h2 class="pb-title" id="h-copy">
+          {sections.copy}
+        </h2>
+        <p>
+          Confirms in the button itself for 2 seconds. Its width is fixed, so
+          the bar does not move.
+        </p>
+      </div>
+      <div class="g-main">
+        <div class="g-row">
+          <CopyDemo client:visible />
+          <Button className="pb-copy is-done">
+            <Icon name="check" />
+            Copied
+          </Button>
+          <Button className="pb-copy is-failed">
+            <Icon name="cross" />
+            Not copied
+          </Button>
+          <Button className="pb-copy" disabled>
+            <Icon name="copy" />
+            Copy
+          </Button>
+        </div>
+        <span class="pb-muted">
+          The first one works. The others show success, failure and nothing to
+          copy.
+        </span>
+      </div>
+    </section>
+
+    <section class="g-sec" id="tabs" aria-labelledby="h-tabs">
+      <div class="g-side">
+        <h2 class="pb-title" id="h-tabs">
+          {sections.tabs}
+        </h2>
+        <p>
+          They go in the panel head and switch between views of the same result.
+        </p>
+      </div>
+      <div class="g-main">
+        <TabsDemo client:visible />
+      </div>
+    </section>
+
+    <section class="g-sec" id="fields" aria-labelledby="h-fields">
+      <div class="g-side">
+        <h2 class="pb-title" id="h-fields">
+          {sections.fields}
+        </h2>
+        <p>
+          The label is always visible. An error replaces the help text and says
+          what is wrong.
+        </p>
+      </div>
+      <div class="g-main">
+        <div class="g-grid">
+          <TextField
+            label="Time zone"
+            placeholder="Europe/Madrid"
+            hint="IANA name"
+          />
+          <TextField
+            label="Timestamp"
+            mono
+            defaultValue="17980612x0"
+            error="Character 9: “x” is not a digit."
+          />
+          <TextField
+            label="ISO date"
+            mono
+            defaultValue="2026-12-23T21:28:00Z"
+            hint="Disabled"
+            disabled
+          />
+        </div>
+        <div class="g-row">
+          <Checkbox label="Ignore key order" defaultChecked />
+          <Checkbox label="URL-safe Base64" />
+        </div>
+      </div>
+    </section>
+
+    <section class="g-sec" id="editor" aria-labelledby="h-editor">
+      <div class="g-side">
+        <h2 class="pb-title" id="h-editor">
+          {sections.editor}
+        </h2>
+        <p>
+          A real text field with the colors underneath: undo, search and screen
+          readers work as usual.
+        </p>
+        <p>Tab leaves the editor, it does not indent.</p>
+      </div>
+      <div class="g-main">
+        <EditorDemo client:visible />
+      </div>
+    </section>
+  </main>
+</Layout>
+
+<style is:global>
+  .g-toc {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--space-4);
+    padding: 0 var(--space-4) var(--space-3);
+  }
+  .g-sec {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: var(--space-3) var(--space-6);
+    padding: var(--space-6) var(--space-4);
+    border-top: 1px solid var(--border);
+  }
+  .g-side {
+    grid-column: span 3;
+  }
+  .g-side p {
+    margin: var(--space-1) 0 0;
+    color: var(--ink-muted);
+    max-width: 44ch;
+  }
+  .g-main {
+    grid-column: span 9;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+  .g-wrap {
+    overflow-x: auto;
+  }
+  .g-wrap .g-t {
+    min-width: 720px;
+  }
+  .g-t {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+  }
+  .g-t th,
+  .g-t td {
+    padding: 6px var(--space-4) 6px 0;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+    font-weight: 400;
+    vertical-align: middle;
+  }
+  .g-t thead th {
+    padding-top: 0;
+    color: var(--ink-muted);
+    white-space: nowrap;
+  }
+  .g-t tbody th,
+  .g-hex {
+    font-family: var(--font-mono);
+    white-space: nowrap;
+  }
+  .g-hex {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+  }
+  .g-sw {
+    flex: none;
+    width: 32px;
+    height: 20px;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+  }
+  .g-bar {
+    fill: var(--accent);
+  }
+  .g-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+    gap: var(--space-4) var(--space-6);
+    align-items: start;
+  }
+  .g-editors {
+    grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr));
+  }
+  .g-editors .pb-code {
+    flex: none;
+  }
+  .g-row,
+  .g-keys {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-3) var(--space-6);
+  }
+  .g-keys span {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .g-pad {
+    padding: var(--space-3);
+  }
+
+  .g-type-title,
+  .g-type-ui-strong,
+  .g-type-display,
+  .g-type-h1,
+  .g-type-h2 {
+    font-weight: 600;
+  }
+  .g-type-title {
+    font-size: 16px;
+    line-height: 24px;
+  }
+  .g-type-display {
+    font-size: 48px;
+    line-height: 52px;
+    letter-spacing: -0.02em;
+  }
+  .g-type-h1 {
+    font-size: 32px;
+    line-height: 40px;
+    letter-spacing: -0.01em;
+  }
+  .g-type-h2 {
+    font-size: 22px;
+    line-height: 30px;
+  }
+  .g-type-body {
+    font-size: 16px;
+    line-height: 26px;
+  }
+  .g-type-small {
+    font-size: 14px;
+    line-height: 20px;
+  }
+  .g-type-code,
+  .g-type-code-dense,
+  .g-type-label {
+    font-family: var(--font-mono);
+  }
+  .g-type-code {
+    font-size: 14px;
+    line-height: 22px;
+  }
+  .g-type-label {
+    font-size: 12px;
+    line-height: 16px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+  }
+
+  @media (max-width: 900px) {
+    .g-side,
+    .g-main {
+      grid-column: 1 / -1;
+    }
+  }
+</style>
