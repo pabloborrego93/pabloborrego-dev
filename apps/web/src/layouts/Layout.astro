@@ -1,0 +1,60 @@
+---
+import "@pabloborrego/ui/styles.css";
+
+interface Props {
+  title: string;
+  description: string;
+}
+
+const { title, description } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+  </head>
+  <body>
+    <header>
+      <a href="/">pabloborrego.dev</a>
+    </header>
+    <main>
+      <slot />
+    </main>
+    <footer>
+      <a href="https://github.com/pabloborrego93/pabloborrego-dev">
+        Source code
+      </a>
+    </footer>
+  </body>
+</html>
+
+<style>
+  header,
+  main,
+  footer {
+    max-width: var(--content-width);
+    margin-inline: auto;
+    padding: var(--space-4);
+  }
+
+  header a {
+    color: inherit;
+    font-family: var(--font-mono);
+    text-decoration: none;
+  }
+
+  main {
+    padding-block: var(--space-16);
+  }
+</style>
