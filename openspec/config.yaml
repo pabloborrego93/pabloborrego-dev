@@ -1,0 +1,21 @@
+schema: spec-driven
+skillsScope: project
+
+context: |
+  Write all artifacts in English.
+  Tools run entirely in the browser: no backend, no network requests, no analytics on what the user types.
+  Nothing the user pastes may be stored, logged or put in the URL.
+  Each tool is one page at /<tool-name>/ and one capability in openspec/specs/<tool-name>/.
+  Tools must work with a keyboard and a screen reader, and in light and dark mode.
+
+rules:
+  proposal:
+    - Say what is out of scope.
+    - Keep it under 300 words.
+  specs:
+    - Every requirement has at least one scenario with a concrete input and its expected output.
+    - Cover empty input, invalid input and non-ASCII text.
+  design:
+    - Any new dependency needs a reason why the browser APIs are not enough, and its size.
+  tasks:
+    - Logic and its tests come before the interface.

@@ -1,0 +1,7 @@
+dist
+.astro
+package-lock.json
+openspec
+.claude
+.agents
+infrastructure/*.yaml
