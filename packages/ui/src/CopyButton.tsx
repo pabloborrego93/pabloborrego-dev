@@ -12,9 +12,17 @@ const states = {
 interface Props extends Omit<ButtonProps, "children" | "onClick"> {
   /** Text to copy. The button is disabled while it is empty. */
   text: string;
+  /** Say what is copied when it is not obvious. */
+  label?: string;
 }
 
-export function CopyButton({ text, className, disabled, ...props }: Props) {
+export function CopyButton({
+  text,
+  label = states.idle.text,
+  className,
+  disabled,
+  ...props
+}: Props) {
   const [state, setState] = useState<keyof typeof states>("idle");
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
   useEffect(() => () => clearTimeout(timer.current), []);
@@ -31,7 +39,7 @@ export function CopyButton({ text, className, disabled, ...props }: Props) {
     timer.current = setTimeout(() => setState("idle"), 2000);
   };
 
-  const { icon, text: label, className: stateClass } = states[state];
+  const { icon, text: result, className: stateClass } = states[state];
   return (
     <Button
       {...props}
@@ -40,7 +48,7 @@ export function CopyButton({ text, className, disabled, ...props }: Props) {
       onClick={copy}
     >
       <Icon name={icon} />
-      <span aria-live="polite">{label}</span>
+      <span aria-live="polite">{state === "idle" ? label : result}</span>
     </Button>
   );
 }

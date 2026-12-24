@@ -1,0 +1,192 @@
+.n-tool {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--space-3);
+  align-content: start;
+  padding: 0 var(--space-4) var(--space-6);
+}
+.n-network {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--space-2) var(--space-4);
+}
+.n-network .pb-field {
+  flex: 0 1 220px;
+}
+/* The message takes its own line, so the controls stay together */
+.n-network .pb-field:has(.pb-error) {
+  flex-basis: 100%;
+}
+.n-network .pb-field:has(.pb-error) .pb-input {
+  max-width: 220px;
+}
+
+/* Map: each split is two equal halves, side by side or stacked */
+.n-map {
+  grid-row: 2 / 4;
+  display: flex;
+  width: 100%;
+  aspect-ratio: 1;
+  max-height: calc(100vh - 160px);
+}
+.n-halves {
+  display: flex;
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 0;
+}
+.n-halves.is-stacked {
+  flex-direction: column;
+}
+.n-block {
+  container-type: size;
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 0;
+  margin: 1px;
+  padding: 0;
+  overflow: hidden;
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 18px;
+  text-align: left;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.n-block.is-used {
+  border: 1px solid color-mix(in srgb, var(--info) 60%, var(--surface));
+  background: color-mix(in srgb, var(--info) var(--n-tint), var(--surface));
+}
+.is-level-0,
+.is-level-1 {
+  --n-tint: 16%;
+}
+.is-level-2 {
+  --n-tint: 22%;
+}
+.is-level-3 {
+  --n-tint: 28%;
+}
+.is-level-4 {
+  --n-tint: 34%;
+}
+.is-level-5 {
+  --n-tint: 39%;
+}
+.is-level-6 {
+  --n-tint: 44%;
+}
+.n-block[aria-pressed="true"] {
+  border-color: var(--accent);
+  box-shadow: inset 0 0 0 2px var(--accent);
+}
+.pb-app .n-block:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: -5px;
+}
+
+/* Text of a block: what fits */
+.n-block span {
+  position: absolute;
+  left: 8px;
+  right: 4px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.n-block__name {
+  top: 7px;
+  font-weight: 500;
+}
+.n-block__network,
+.n-block__size {
+  top: 25px;
+  font-size: 12px;
+}
+.n-block__size {
+  visibility: hidden;
+}
+@container (max-width: 134px) {
+  .n-block__network {
+    visibility: hidden;
+  }
+  .n-block__size {
+    visibility: visible;
+  }
+}
+@container (max-width: 62px) or (max-height: 44px) {
+  .n-block__name,
+  .n-block__network {
+    visibility: hidden;
+  }
+  .n-block .n-block__size {
+    visibility: visible;
+    inset: 0;
+    display: grid;
+    place-content: center;
+  }
+}
+@container (max-width: 26px) or (max-height: 16px) {
+  .n-block .n-block__size {
+    visibility: hidden;
+  }
+}
+
+/* Selected block */
+.n-current {
+  align-self: start;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4) var(--space-4);
+}
+.n-current__network {
+  margin-right: var(--space-3);
+  font-size: 22px;
+  line-height: 30px;
+  font-weight: 500;
+}
+.n-current__range {
+  display: inline-block;
+}
+.n-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+.n-list {
+  align-self: start;
+}
+.n-list strong {
+  font-weight: 500;
+}
+.n-name {
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 760px) {
+  .n-tool {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .n-map {
+    grid-row: auto;
+    /* Leaves room for the Split button when the bars of the browser are shown */
+    max-height: max(280px, calc(100svh - 344px));
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .n-block.is-new {
+    animation: n-appear 0.25s ease-out;
+  }
+}
+@keyframes n-appear {
+  from {
+    transform: scale(0.75);
+    opacity: 0.2;
+  }
+}

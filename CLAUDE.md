@@ -22,7 +22,7 @@ Each tool lives in `apps/web/src/tools/<tool-name>/`:
 
 - `<tool-name>.ts`: pure logic, with no React and no DOM access
 - `<tool-name>.test.ts`: tests that cover every scenario in the spec
-- `<ToolName>.tsx`: the interface
+- `<ToolName>Tool.tsx`: the interface. The suffix is needed because Windows does not tell `Jwt` from `jwt`
 
 Its page is `apps/web/src/pages/<tool-name>.astro` and its spec is `openspec/specs/<tool-name>/spec.md`.
 

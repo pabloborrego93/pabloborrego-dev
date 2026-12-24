@@ -6,7 +6,11 @@ import { expect, test } from "vitest";
 import { tools } from "../tools/directory";
 import { ToolDirectory } from "./ToolDirectory";
 
-const some = tools.map((t) => ({ ...t, available: t.id === "json-diff" }));
+// A fixed list, so that publishing a tool does not change these tests.
+const some = ["json-diff", "base64", "jwt", "pem", "timestamp"].map((id) => ({
+  ...tools.find((t) => t.id === id)!,
+  available: id === "json-diff",
+}));
 const filter = () => screen.getByLabelText<HTMLInputElement>("Filter tools");
 const example = () => screen.getByRole("region", { name: "Example" });
 
