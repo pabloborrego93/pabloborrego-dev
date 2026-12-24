@@ -13,7 +13,8 @@ Developer tools that run entirely in the browser. See `README.md` for the struct
 - New tools and behavior changes start with an OpenSpec change. Do not write code until the user has approved the proposal.
 - Bug fixes: write the failing test first. Change the spec only if the spec was wrong.
 - Small visual changes need no spec.
-- One branch per change. Never push to `main`: merging deploys to production.
+- One branch per change, created from `develop`, with its pull request to `develop`. Merging deploys to `preview.pabloborrego.dev`.
+- Production is a pull request from `develop` to `main`. Never push to `main` or `develop` directly.
 
 ## Tools
 
@@ -21,11 +22,11 @@ Each tool lives in `apps/web/src/tools/<tool-name>/`:
 
 - `<tool-name>.ts`: pure logic, with no React and no DOM access
 - `<tool-name>.test.ts`: tests that cover every scenario in the spec
-- `<ToolName>.tsx`: the interface
+- `<ToolName>Tool.tsx`: the interface. The suffix is needed because Windows does not tell `Jwt` from `jwt`
 
 Its page is `apps/web/src/pages/<tool-name>.astro` and its spec is `openspec/specs/<tool-name>/spec.md`.
 
-The home page lists the tools in `apps/web/src/tools/directory.ts`. Set `available: true` in the same change that adds the page: a test checks that both match.
+`/tools/` lists the tools in `apps/web/src/tools/directory.ts`. Set `available: true` in the same change that adds the page: a test checks that both match.
 
 ## Design
 
@@ -42,6 +43,7 @@ The home page lists the tools in `apps/web/src/tools/directory.ts`. Set `availab
 ## Rules
 
 - User input never leaves the browser. Do not weaken the Content-Security-Policy in `apps/web/astro.config.mjs`.
+- The home page explains the real infrastructure and pipeline. If a change makes one of its texts false, update it.
 - Do not store, log or put in the URL anything the user types.
 - Prefer browser APIs over new dependencies.
 - Code, interface and documentation are in English.

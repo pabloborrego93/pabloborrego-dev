@@ -25,6 +25,25 @@ const pairs = (...rows: [string, string][]) =>
 
 export const tools: Tool[] = [
   {
+    id: "subnets",
+    name: "Split a network",
+    description: "Divide a CIDR block into subnets on a map",
+    words: "cidr subnet vpc aws ip ipv4 address mask",
+    available: true,
+    example: [
+      { label: "Network", lines: text("10.0.0.0/16") },
+      {
+        label: "Subnets",
+        lines: pairs(
+          ["private-a", "10.0.0.0/18"],
+          ["private-b", "10.0.64.0/18"],
+          ["private-c", "10.0.128.0/18"],
+          ["public-a", "10.0.192.0/20"],
+        ),
+      },
+    ],
+  },
+  {
     id: "json-diff",
     name: "Compare JSON",
     description: "Differences between two documents, by line or by path",

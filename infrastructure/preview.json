@@ -1,0 +1,8 @@
+{
+  "Parameters": {
+    "ProjectName": "pabloborrego-dev-preview",
+    "DomainName": "preview.pabloborrego.dev",
+    "Environment": "preview",
+    "HostedZoneId": "Z04500633MKHUN7IEFH1N"
+  }
+}

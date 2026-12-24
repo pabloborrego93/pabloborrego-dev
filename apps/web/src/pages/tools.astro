@@ -1,0 +1,11 @@
+---
+import { ToolDirectory } from "../components/ToolDirectory";
+import Layout from "../layouts/Layout.astro";
+---
+
+<Layout
+  title="Tools | pabloborrego.dev"
+  description="Small, fast tools for developers that run entirely in your browser: subnets, JSON, Base64, JWT, certificates and dates."
+>
+  <ToolDirectory client:load />
+</Layout>
