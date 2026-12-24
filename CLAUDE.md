@@ -26,7 +26,7 @@ Each tool lives in `apps/web/src/tools/<tool-name>/`:
 
 Its page is `apps/web/src/pages/<tool-name>.astro` and its spec is `openspec/specs/<tool-name>/spec.md`.
 
-The home page lists the tools in `apps/web/src/tools/directory.ts`. Set `available: true` in the same change that adds the page: a test checks that both match.
+`/tools/` lists the tools in `apps/web/src/tools/directory.ts`. Set `available: true` in the same change that adds the page: a test checks that both match.
 
 ## Design
 
@@ -43,6 +43,7 @@ The home page lists the tools in `apps/web/src/tools/directory.ts`. Set `availab
 ## Rules
 
 - User input never leaves the browser. Do not weaken the Content-Security-Policy in `apps/web/astro.config.mjs`.
+- The home page explains the real infrastructure and pipeline. If a change makes one of its texts false, update it.
 - Do not store, log or put in the URL anything the user types.
 - Prefer browser APIs over new dependencies.
 - Code, interface and documentation are in English.

@@ -1,11 +1,91 @@
 ---
-import { ToolDirectory } from "../components/ToolDirectory";
 import Layout from "../layouts/Layout.astro";
+import { linkedIn, repository } from "../links";
+
+// These texts describe infrastructure/ and .github/workflows/. Keep them true.
+const paths = [
+  {
+    title: "When you open a page",
+    steps: [
+      {
+        name: "Your browser",
+        why: "The tools run here. The page blocks network requests from scripts, so what you paste never leaves your computer.",
+      },
+      {
+        name: "CloudFront",
+        why: "Serves the page over HTTPS and adds the redirects and security headers.",
+      },
+      {
+        name: "S3",
+        why: "Stores the files. The bucket is private: only CloudFront can read it.",
+      },
+    ],
+  },
+  {
+    title: "When I change something",
+    steps: [
+      {
+        name: "Pull request",
+        why: "Every tool starts with a written specification. The code comes after it.",
+      },
+      {
+        name: "GitHub Actions",
+        why: "Tests and builds the site. It gets temporary AWS credentials, so there are no keys to leak.",
+      },
+      {
+        name: "CloudFormation",
+        why: "Deploys one template twice: first the preview, then production. The preview cannot change production.",
+      },
+    ],
+  },
+];
 ---
 
 <Layout
-  title="Developer tools | pabloborrego.dev"
-  description="Small, fast tools for developers that run entirely in your browser: JSON, Base64, JWT, certificates and dates."
+  title="Pablo Borrego, Solutions Architect"
+  description="Solutions Architect. Small tools for developers that run entirely in your browser, and how this site is built."
 >
-  <ToolDirectory client:load />
+  <main class="s-intro">
+    <div>
+      <h1 class="pb-type-display">Pablo Borrego</h1>
+      <p class="pb-type-h2 pb-muted">Solutions Architect</p>
+      <p class="pb-type-body s-intro__text">
+        I design systems, and I like to show how they work. This site is one of
+        them: small tools for developers that run entirely in your browser, on
+        infrastructure you can read.
+      </p>
+      <div class="s-links">
+        <a class="pb-btn pb-btn--primary" href="/tools/">
+          Open the tools
+        </a>
+        <a class="pb-btn" href={linkedIn}>
+          LinkedIn
+        </a>
+      </div>
+    </div>
+    <section class="s-how" aria-labelledby="how">
+      <h2 class="pb-type-h2" id="how">
+        How this site works
+      </h2>
+      {paths.map(({ title, steps }) => (
+        <div class="s-path-list">
+          <h3 class="pb-label">{title}</h3>
+          <ol class="s-steps">
+            {steps.map(({ name, why }) => (
+              <li class="pb-panel">
+                <strong class="pb-type-code">{name}</strong>
+                <span class="pb-type-small pb-muted">{why}</span>
+              </li>
+            ))}
+          </ol>
+        </div>
+      ))}
+      <p class="s-links">
+        <a href={`${repository}/tree/main/docs/adr`}>Read the decisions</a>
+        <a href={`${repository}/blob/main/infrastructure/website.yaml`}>
+          See the infrastructure
+        </a>
+      </p>
+    </section>
+  </main>
 </Layout>
