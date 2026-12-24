@@ -182,7 +182,7 @@ const buttons = [
               <tr>
                 <th scope="row">{name}</th>
                 <td>
-                  <span class={`g-type-${name}`}>{sample}</span>
+                  <span class={`pb-type-${name}`}>{sample}</span>
                 </td>
                 <td>{spec}</td>
               </tr>
@@ -513,57 +513,6 @@ const buttons = [
   }
   .g-pad {
     padding: var(--space-3);
-  }
-
-  .g-type-title,
-  .g-type-ui-strong,
-  .g-type-display,
-  .g-type-h1,
-  .g-type-h2 {
-    font-weight: 600;
-  }
-  .g-type-title {
-    font-size: 16px;
-    line-height: 24px;
-  }
-  .g-type-display {
-    font-size: 48px;
-    line-height: 52px;
-    letter-spacing: -0.02em;
-  }
-  .g-type-h1 {
-    font-size: 32px;
-    line-height: 40px;
-    letter-spacing: -0.01em;
-  }
-  .g-type-h2 {
-    font-size: 22px;
-    line-height: 30px;
-  }
-  .g-type-body {
-    font-size: 16px;
-    line-height: 26px;
-  }
-  .g-type-small {
-    font-size: 14px;
-    line-height: 20px;
-  }
-  .g-type-code,
-  .g-type-code-dense,
-  .g-type-label {
-    font-family: var(--font-mono);
-  }
-  .g-type-code {
-    font-size: 14px;
-    line-height: 22px;
-  }
-  .g-type-label {
-    font-size: 12px;
-    line-height: 16px;
-    font-weight: 500;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: var(--ink-muted);
   }
 
   @media (max-width: 900px) {

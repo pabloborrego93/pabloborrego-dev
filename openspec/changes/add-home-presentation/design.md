@@ -1,18 +1,13 @@
 # Design
 
-## The token
-
-- The payload is the single source of the data: name, role, technologies and GitHub user. The page builds the token from it when the site is built, so both always match.
-- It is signed with HS256 and the secret `pabloborrego.dev`. The secret is public on purpose: the token protects nothing, and anyone can verify it.
-- It has no dates. A token that expires would look broken, and a build date would change the page on every deployment.
-- The three parts have different colors and are separated by dots, so color is not the only signal.
-
 ## The page
 
-- It is static HTML without React: nothing on it needs JavaScript.
-- It uses the larger type styles of the design system (display, h2, body), which tools do not use.
-- On narrow screens the text comes first and the token below it.
+- Static HTML without React: nothing on it needs JavaScript.
+- It uses the larger type styles of the design system (display, h2, body), which tools do not use. They were only in the style guide page, so they move to `packages/ui`.
 
-## Projects
+## How this site works
 
-A fixed list in the code, not read from the GitHub API: the Content-Security-Policy blocks network requests, and a chosen list says more than an automatic one.
+- Each path is an ordered list with three steps. The arrows are decoration made with CSS: a screen reader gets the order from the list.
+- Every step says why the piece is there, not only its name. The text is always visible, with nothing to click.
+- On narrow screens the steps go one below the other.
+- The texts describe the real infrastructure. A change in `infrastructure/` or in the pipeline that makes one false has to update it.

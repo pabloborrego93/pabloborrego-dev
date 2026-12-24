@@ -2,51 +2,42 @@
 
 ## Purpose
 
-The first page of the site: says who makes it and leads to the tools and projects.
+The first page of the site: says who makes it, shows how it is built and leads to the tools.
 
 ## ADDED Requirements
 
 ### Requirement: Presentation
 
-The home page SHALL show the name of the author, what they do, and links to the tools and to their LinkedIn profile.
+The home page SHALL show the name and role of the author, and links to the tools and to their LinkedIn profile.
 
 #### Scenario: Opening the site
 
 - **WHEN** a visitor opens `https://pabloborrego.dev/`
-- **THEN** the main heading is "Pablo Borrego", followed by a short text and the links "Open the tools" and "LinkedIn"
+- **THEN** the main heading is "Pablo Borrego", followed by "Solutions Architect", a short text and the links "Open the tools" and "LinkedIn"
 
 #### Scenario: Going to the tools
 
 - **WHEN** the visitor selects "Open the tools"
 - **THEN** `/tools/` opens
 
-### Requirement: Presentation as a token
+### Requirement: How the site works
 
-The home page SHALL show a valid JWT and its decoded payload, with the same data as the presentation.
+The home page SHALL explain, in order, the pieces involved in opening a page and in changing the site, with the reason for each one.
 
-#### Scenario: Decoding the token
+#### Scenario: Opening a page
 
-- **WHEN** a visitor copies the token and decodes it with any JWT tool
-- **THEN** the payload is the one shown on the page, with `"name": "Pablo Borrego"`
+- **WHEN** a visitor reads "When you open a page"
+- **THEN** it lists "Your browser", "CloudFront" and "S3", in that order, and says that what is pasted stays in the browser
 
-#### Scenario: Verifying the token
+#### Scenario: Changing the site
 
-- **WHEN** a visitor verifies it with HS256 and the secret `pabloborrego.dev`
-- **THEN** the signature is valid
+- **WHEN** a visitor reads "When I change something"
+- **THEN** it lists "Pull request", "GitHub Actions" and "CloudFormation", in that order
 
-#### Scenario: Non-ASCII text
+#### Scenario: Checking it
 
-- **WHEN** a value contains `Gutiérrez`
-- **THEN** the decoded token shows `Gutiérrez`
-
-### Requirement: Selected projects
-
-The home page SHALL list selected projects with their name, a one-line description and main language. Each one SHALL link to its public repository.
-
-#### Scenario: Opening a project
-
-- **WHEN** a visitor selects "meshtra"
-- **THEN** `https://github.com/pabloborrego93/meshtra` opens
+- **WHEN** a visitor selects "Read the decisions" or "See the infrastructure"
+- **THEN** the public repository opens at the decision records or at the infrastructure template
 
 ### Requirement: Home works without JavaScript
 
@@ -55,4 +46,4 @@ All the content and links of the home page SHALL be present in its HTML.
 #### Scenario: Scripts do not run
 
 - **WHEN** a visitor or a search engine opens the home page without running scripts
-- **THEN** the presentation, the token and the projects are shown
+- **THEN** the presentation and both explanations are shown

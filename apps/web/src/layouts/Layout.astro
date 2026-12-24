@@ -1,6 +1,7 @@
 ---
 import { Icon } from "@pabloborrego/ui";
 import "@pabloborrego/ui/styles.css";
+import { linkedIn, repository } from "../links";
 import "../styles/site.css";
 
 interface Props {
@@ -11,8 +12,9 @@ interface Props {
 const { title, description } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const nav = [
-  { href: "/", text: "Tools" },
-  { href: "/styleguide/", text: "Style guide" },
+  { href: "/tools/", text: "Tools" },
+  { href: repository, text: "Source" },
+  { href: linkedIn, text: "LinkedIn" },
 ];
 ---
 
@@ -45,7 +47,6 @@ const nav = [
             {text}
           </a>
         ))}
-        <a href="https://github.com/pabloborrego93/pabloborrego-dev">Source</a>
       </nav>
       <button type="button" class="pb-btn pb-btn--ghost s-theme" id="theme">
         <Icon name="theme" />

@@ -2,7 +2,7 @@
 
 ## Purpose
 
-The home page: lets a developer find a tool in seconds and see what it does before opening it.
+The page at `/tools/`: lets a developer find a tool in seconds and see what it does before opening it.
 
 ## Requirements
 

@@ -40,14 +40,16 @@
   outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
-.pb-title {
+.pb-title,
+.pb-type-title {
   margin: 0;
   font-family: var(--font-sans);
   font-size: 16px;
   line-height: 24px;
   font-weight: 600;
 }
-.pb-label {
+.pb-label,
+.pb-type-label {
   font-family: var(--font-mono);
   font-size: 12px;
   line-height: 16px;
@@ -55,6 +57,43 @@
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--ink-muted);
+}
+/* Type styles. Tools use the ones above; these are for pages with text. */
+.pb-type-ui-strong,
+.pb-type-display,
+.pb-type-h1,
+.pb-type-h2 {
+  font-weight: 600;
+}
+.pb-type-display {
+  font-size: 48px;
+  line-height: 52px;
+  letter-spacing: -0.02em;
+}
+.pb-type-h1 {
+  font-size: 32px;
+  line-height: 40px;
+  letter-spacing: -0.01em;
+}
+.pb-type-h2 {
+  font-size: 22px;
+  line-height: 30px;
+}
+.pb-type-body {
+  font-size: 16px;
+  line-height: 26px;
+}
+.pb-type-small {
+  font-size: 14px;
+  line-height: 20px;
+}
+.pb-type-code,
+.pb-type-code-dense {
+  font-family: var(--font-mono);
+}
+.pb-type-code {
+  font-size: 14px;
+  line-height: 22px;
 }
 .pb-muted {
   color: var(--ink-muted);
@@ -124,6 +163,14 @@
 }
 .pb-btn--primary:active {
   background: color-mix(in srgb, var(--accent) 74%, var(--ink));
+}
+/* A link that looks like a button */
+.pb-app a.pb-btn {
+  color: var(--ink);
+  text-decoration: none;
+}
+.pb-app a.pb-btn--primary {
+  color: var(--accent-ink);
 }
 .pb-btn--ghost {
   background: none;
