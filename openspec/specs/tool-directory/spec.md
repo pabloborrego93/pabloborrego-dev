@@ -8,7 +8,7 @@ The page at `/tools/`: lets a developer find a tool in seconds and see what it d
 
 ### Requirement: List of tools
 
-The home page SHALL list every tool with its name, a short description and its path. Tools that are not available yet SHALL be marked "Soon" and SHALL NOT be links.
+The page at `/tools/` SHALL list every tool with its name, a short description and its path. Tools that are not available yet SHALL be marked "Soon" and SHALL NOT be links.
 
 #### Scenario: Available tool
 
@@ -22,7 +22,7 @@ The home page SHALL list every tool with its name, a short description and its p
 
 ### Requirement: Filter
 
-The home page SHALL filter the list while the visitor types, by name and related words, ignoring case, accents and surrounding spaces.
+The page SHALL filter the list while the visitor types, by name and related words, ignoring case, accents and surrounding spaces.
 
 #### Scenario: Related word
 
@@ -60,7 +60,7 @@ The list SHALL be usable with the keyboard alone.
 
 ### Requirement: Example of the selected tool
 
-The home page SHALL show an example, with input and output, of the tool that has the focus or the pointer over it.
+The page SHALL show an example, with input and output, of the tool that has the focus or the pointer over it.
 
 #### Scenario: Focus on a tool
 
@@ -69,9 +69,9 @@ The home page SHALL show an example, with input and output, of the tool that has
 
 ### Requirement: Usable without JavaScript
 
-The list of tools and its links SHALL be present in the HTML of the page.
+The list of tools and its links SHALL be present in the HTML of `/tools/`.
 
 #### Scenario: Scripts do not run
 
-- **WHEN** a visitor or a search engine opens the home page without running scripts
+- **WHEN** a visitor or a search engine opens `/tools/` without running scripts
 - **THEN** every tool is listed and the available ones can be opened
