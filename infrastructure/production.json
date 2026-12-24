@@ -2,6 +2,7 @@
   "Parameters": {
     "ProjectName": "pabloborrego-dev",
     "DomainName": "pabloborrego.dev",
+    "Environment": "production",
     "HostedZoneId": "Z04500633MKHUN7IEFH1N"
   }
 }

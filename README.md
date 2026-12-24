@@ -34,7 +34,12 @@ Every tool starts with a specification, using [OpenSpec](https://github.com/Fiss
 
 Bug fixes and small visual changes go straight to code, with a test when they fix a bug.
 
-Changes reach `main` through a pull request. Merging deploys to production.
+## Branches and environments
+
+1. Create a branch from `develop` and open a pull request to `develop`. Merging deploys to [preview.pabloborrego.dev](https://preview.pabloborrego.dev).
+2. When the preview looks right, open a pull request from `develop` to `main`. Merging deploys to [pabloborrego.dev](https://pabloborrego.dev).
+
+Merge `develop` into `main` with a merge commit, not squash or rebase: otherwise the two branches drift apart.
 
 ## License
 
