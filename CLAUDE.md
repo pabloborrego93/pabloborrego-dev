@@ -13,7 +13,8 @@ Developer tools that run entirely in the browser. See `README.md` for the struct
 - New tools and behavior changes start with an OpenSpec change. Do not write code until the user has approved the proposal.
 - Bug fixes: write the failing test first. Change the spec only if the spec was wrong.
 - Small visual changes need no spec.
-- One branch per change. Never push to `main`: merging deploys to production.
+- One branch per change, created from `develop`, with its pull request to `develop`. Merging deploys to `preview.pabloborrego.dev`.
+- Production is a pull request from `develop` to `main`. Never push to `main` or `develop` directly.
 
 ## Tools
 

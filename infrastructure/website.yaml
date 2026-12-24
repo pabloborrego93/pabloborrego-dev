@@ -11,6 +11,13 @@ Parameters:
     Type: String
   HostedZoneId:
     Type: AWS::Route53::HostedZone::Id
+  Environment:
+    Type: String
+    AllowedValues: [production, preview]
+    Description: Only production has a www address and appears in search engines
+
+Conditions:
+  IsProduction: !Equals [!Ref Environment, production]
 
 Resources:
   # Everything in the bucket can be rebuilt from Git, so it has no versioning.
@@ -55,14 +62,19 @@ Resources:
     Type: AWS::CertificateManager::Certificate
     Properties:
       DomainName: !Ref DomainName
-      SubjectAlternativeNames:
-        - !Sub "www.${DomainName}"
+      SubjectAlternativeNames: !If
+        - IsProduction
+        - - !Sub "www.${DomainName}"
+        - !Ref AWS::NoValue
       ValidationMethod: DNS
       DomainValidationOptions:
         - DomainName: !Ref DomainName
           HostedZoneId: !Ref HostedZoneId
-        - DomainName: !Sub "www.${DomainName}"
-          HostedZoneId: !Ref HostedZoneId
+        - !If
+          - IsProduction
+          - DomainName: !Sub "www.${DomainName}"
+            HostedZoneId: !Ref HostedZoneId
+          - !Ref AWS::NoValue
 
   OriginAccessControl:
     Type: AWS::CloudFront::OriginAccessControl
@@ -111,6 +123,13 @@ Resources:
     Properties:
       ResponseHeadersPolicyConfig:
         Name: !Sub "${ProjectName}-web"
+        CustomHeadersConfig: !If
+          - IsProduction
+          - !Ref AWS::NoValue
+          - Items:
+              - Header: X-Robots-Tag
+                Value: noindex
+                Override: true
         SecurityHeadersConfig:
           ContentSecurityPolicy:
             ContentSecurityPolicy: frame-ancestors 'none'
@@ -136,7 +155,7 @@ Resources:
         Comment: !Ref DomainName
         Aliases:
           - !Ref DomainName
-          - !Sub "www.${DomainName}"
+          - !If [IsProduction, !Sub "www.${DomainName}", !Ref AWS::NoValue]
         HttpVersion: http2and3
         IPV6Enabled: true
         ViewerCertificate:
@@ -188,6 +207,7 @@ Resources:
 
   WwwIPv4:
     Type: AWS::Route53::RecordSet
+    Condition: IsProduction
     Properties:
       HostedZoneId: !Ref HostedZoneId
       Name: !Sub "www.${DomainName}"
@@ -198,6 +218,7 @@ Resources:
 
   WwwIPv6:
     Type: AWS::Route53::RecordSet
+    Condition: IsProduction
     Properties:
       HostedZoneId: !Ref HostedZoneId
       Name: !Sub "www.${DomainName}"

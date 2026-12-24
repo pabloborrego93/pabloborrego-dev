@@ -3,14 +3,17 @@ name: Pipeline
 on:
   pull_request:
   push:
-    branches: [main]
+    branches: [main, develop]
 
 permissions:
   contents: read
 
 env:
   AWS_REGION: us-east-1
-  PROJECT: pabloborrego-dev
+  # main deploys production and develop deploys the preview. Each has its own AWS
+  # roles, and each role only trusts its branch.
+  PROJECT: ${{ github.ref == 'refs/heads/main' && 'pabloborrego-dev' || 'pabloborrego-dev-preview' }}
+  PARAMETERS: ${{ github.ref == 'refs/heads/main' && 'production.json' || 'preview.json' }}
 
 jobs:
   # Runs third-party npm code, so it never gets AWS credentials.
@@ -28,20 +31,20 @@ jobs:
       - run: npm run check
       - run: pipx run cfn-lint==1.64.0 infrastructure/website.yaml
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        if: github.ref == 'refs/heads/main'
+        if: github.event_name == 'push'
         with:
           name: site
           path: apps/web/dist
           if-no-files-found: error
           retention-days: 7
 
-  # The AWS roles only trust the main branch. Adding `environment:` to these jobs
-  # changes the identity GitHub sends and AWS would reject it.
+  # Adding `environment:` to these jobs changes the identity GitHub sends and AWS
+  # would reject it.
   infrastructure:
     needs: build
-    if: github.ref == 'refs/heads/main'
+    if: github.event_name == 'push'
     runs-on: ubuntu-latest
-    concurrency: deploy-infrastructure
+    concurrency: deploy-infrastructure-${{ github.ref_name }}
     permissions:
       contents: read
       id-token: write
@@ -56,12 +59,12 @@ jobs:
       - uses: aws-actions/configure-aws-credentials@789683517d297d8e6dae7a179e3ab5483a61a739 # v6.3.3
         with:
           aws-region: ${{ env.AWS_REGION }}
-          role-to-assume: arn:aws:iam::${{ secrets.AWS_ACCOUNT_ID }}:role/pabloborrego-dev-infra-deploy
+          role-to-assume: arn:aws:iam::${{ secrets.AWS_ACCOUNT_ID }}:role/${{ env.PROJECT }}-infra-deploy
       - run: >
           aws cloudformation deploy
           --stack-name "$PROJECT-web"
           --template-file infrastructure/website.yaml
-          --parameter-overrides file://infrastructure/parameters.json
+          --parameter-overrides "file://infrastructure/$PARAMETERS"
           --role-arn "arn:aws:iam::$ACCOUNT_ID:role/$PROJECT-cfn-execution"
           --tags "Project=$PROJECT"
           --no-fail-on-empty-changeset
@@ -74,11 +77,11 @@ jobs:
   content:
     needs: infrastructure
     runs-on: ubuntu-latest
-    concurrency: deploy-content
+    concurrency: deploy-content-${{ github.ref_name }}
     permissions:
       id-token: write
     env:
-      BUCKET: pabloborrego-dev-web-${{ secrets.AWS_ACCOUNT_ID }}
+      ACCOUNT_ID: ${{ secrets.AWS_ACCOUNT_ID }}
       DISTRIBUTION_ID: ${{ needs.infrastructure.outputs.distribution-id }}
     steps:
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
@@ -88,13 +91,13 @@ jobs:
       - uses: aws-actions/configure-aws-credentials@789683517d297d8e6dae7a179e3ab5483a61a739 # v6.3.3
         with:
           aws-region: ${{ env.AWS_REGION }}
-          role-to-assume: arn:aws:iam::${{ secrets.AWS_ACCOUNT_ID }}:role/pabloborrego-dev-content-deploy
+          role-to-assume: arn:aws:iam::${{ secrets.AWS_ACCOUNT_ID }}:role/${{ env.PROJECT }}-content-deploy
       # Assets have a hash in their name: cache them forever, upload them before the
       # pages that use them, and keep old ones for tabs that are still open.
       - run: >
-          aws s3 sync dist/_astro "s3://$BUCKET/_astro"
+          aws s3 sync dist/_astro "s3://$PROJECT-web-$ACCOUNT_ID/_astro"
           --cache-control "public, max-age=31536000, immutable"
       - run: >
-          aws s3 sync dist "s3://$BUCKET" --exclude "_astro/*" --delete
+          aws s3 sync dist "s3://$PROJECT-web-$ACCOUNT_ID" --exclude "_astro/*" --delete
           --cache-control "public, max-age=0, must-revalidate"
       - run: aws cloudfront create-invalidation --distribution-id "$DISTRIBUTION_ID" --paths "/*"
