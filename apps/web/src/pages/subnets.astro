@@ -1,0 +1,19 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { SubnetsTool } from "../tools/subnets/SubnetsTool";
+---
+
+<Layout
+  title="Split a network into subnets | pabloborrego.dev"
+  description="Divide an IPv4 network into subnets on a map, with the sizes and reserved addresses of AWS. It runs entirely in your browser."
+>
+  <div class="s-bar">
+    <div class="s-bar__title">
+      <h1 class="pb-title">Split a network</h1>
+      <span class="pb-muted">
+        Select a block, then split it or give it a name.
+      </span>
+    </div>
+  </div>
+  <SubnetsTool client:load />
+</Layout>
